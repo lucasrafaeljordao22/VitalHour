@@ -2,23 +2,20 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebas
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-// Configuração real do teu projeto Firebase[cite: 11]
 const firebaseConfig = {
-  apiKey: "AIzaSyAmRFDRbZFEKL_yg-aF-e-ReCRPPsLTVRg",
+  apiKey: "AIzaSyAmRFDRbZFEKL_yg-aF-e-ReCRPPslTVRg",
   authDomain: "vitalhour---base-de-dados.firebaseapp.com",
   projectId: "vitalhour---base-de-dados",
-  storageBucket: "vitalhour---base-de-dados.appspot.com",
+  storageBucket: "vitalhour---base-de-dados.firebasestorage.app",
   messagingSenderId: "687051362748",
-  appId: "1:687051362748:web:283af0afa3fa38bd23c1bb9",
+  appId: "1:687051362748:web:283af0fa3fa38bd23c1bb9",
   measurementId: "G-LTVPJTJNTK"
 };
 
-// Inicializar o Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-// Funções de Autenticação
 export function fazerLogin(email, password) {
   signInWithEmailAndPassword(auth, email, password)
     .then((userCredential) => {

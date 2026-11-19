@@ -1,5 +1,5 @@
 import { db } from './database.js';
-import { collection, addDoc } from "firebase/firestore";
+import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 async function testarEscritaCordova() {
   try {
