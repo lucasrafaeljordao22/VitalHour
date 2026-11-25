@@ -3,39 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VitalHour - Login</title>
+    <title>VitalHour</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; background-color: #f4f6f9; }
+        .box { max-width: 320px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn { display: block; width: 100%; padding: 12px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; margin-top: 15px; box-sizing: border-box; }
+        .btn:hover { background-color: #0056b3; }
+    </style>
 </head>
 <body>
-    <h2>Login - VitalHour</h2>
-    
-    <div>
-        <input type="email" id="email" placeholder="O teu email"><br><br>
-        <input type="password" id="password" placeholder="A tua palavra-passe"><br><br>
-        <button onclick="tentarLogin()">Entrar</button>
+
+    <div class="box">
+        <h2>Bem-vindo ao VitalHour</h2>
+        <p>A tua aplicação de saúde e bem-estar.</p>
+        
+        <a href="login.html" class="btn">Entrar na Conta</a>
+        <a href="registo.html" class="btn" style="background-color: #28a745;">Criar Conta</a>
     </div>
 
-    <!-- Importação das funções e lógica de Login -->
-    <script type="module">
-        import { fazerLogin, registarUtilizador } from './js/database.js';
-
-        // Definir a função no window para o botão 'onclick' conseguir encontrá-la
-        window.tentarLogin = function() {
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            
-            if (!email || !password) {
-                alert("Por favor, preenche o email e a palavra-passe.");
-                return;
-            }
-
-            // Para testes: se não houver ninguém registado, cria uma conta automática
-            if (!localStorage.getItem("utilizadorVitalHour")) {
-                registarUtilizador("admin@vitalhour.com", "123456");
-                alert("Conta de teste criada automaticamente: admin@vitalhour.com / 1234");
-            }
-
-            fazerLogin(email, password);
-        };
-    </script>
 </body>
 </html>
