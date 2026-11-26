@@ -2,24 +2,47 @@
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VitalHour</title>
-    <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; background-color: #f4f6f9; }
-        .box { max-width: 320px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .btn { display: block; width: 100%; padding: 12px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; margin-top: 15px; box-sizing: border-box; }
-        .btn:hover { background-color: #0056b3; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VitalHour - Bem-vindo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="bg-shape top-left"></div>
+    <div class="bg-shape bottom-right"></div>
 
-    <div class="box">
-        <h2>Bem-vindo ao VitalHour</h2>
-        <p>A tua aplicação de saúde e bem-estar.</p>
-        
-        <a href="login.html" class="btn">Entrar na Conta</a>
-        <a href="registo.html" class="btn" style="background-color: #28a745;">Criar Conta</a>
+    <div class="container welcome-container">
+        <!-- Logótipo ECG -->
+        <header class="logo-header">
+            <div class="logo-wrapper">
+                <svg class="ecg-line" viewBox="0 0 80 40" fill="none">
+                    <path d="M0 25 H22 L28 10 L35 35 L42 20 L48 25 H80" stroke="#76c043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1 class="brand-name">
+                    <span class="vital">Vit<span class="a-heart">a<svg class="mini-ecg" viewBox="0 0 24 14"><path d="M1 7 H6 L9 2 L12 12 L15 5 L18 7 H23" stroke="#ffffff" stroke-width="1.8" fill="none"/></svg></span>l</span><span class="hour">H<span class="o-clock">o<i class="fa-solid fa-chevron-right clock-hand"></i></span>ur</span>
+                </h1>
+                <svg class="ecg-line" viewBox="0 0 80 40" fill="none">
+                    <path d="M0 25 H22 L28 10 L35 35 L42 20 L48 25 H80" stroke="#76c043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <p class="slogan">Cuide de você. <span>Sempre.</span></p>
+        </header>
+
+        <!-- Caixa de Boas-Vindas Central -->
+        <div class="welcome-card">
+            <h2>Bem-vindo ao VitalHour</h2>
+            <p>A tua aplicação de saúde e bem-estar.</p>
+            
+            <a href="login.html" class="btn-primary" style="text-decoration: none; margin-bottom: 14px;">
+                <span>Entrar na Conta</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="registo.html" class="btn-secondary" style="text-decoration: none;">
+                <span>Criar Conta</span>
+            </a>
+        </div>
     </div>
-
 </body>
 </html>
