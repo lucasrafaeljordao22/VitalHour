@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VitalHour — Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Decorative top-left green organic shape -->
+    <div id="bg-top-left-shape" class="bg-top-left-shape" aria-hidden="true"></div>
+
+    <!-- Main scrollable content area -->
+    <main id="home-main" class="home-main">
+
+      <!-- TOP BAR: Menu button + VitalHour Logo (independent) + Notifications button -->
+      <header id="top-header" class="top-header">
+        <button id="btn-menu" class="icon-btn menu-btn" type="button" aria-label="Abrir menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Independent replaceable VitalHour logo element (hidden by default to match reference, easy to show/replace) -->
+        <div id="vitalhour-logo" class="vitalhour-logo" title="VitalHour">
+          <svg class="vitalhour-logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="var(--color-primary)" />
+            <path d="M12 7v5l3.2 2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="vitalhour-logo-text">VitalHour</span>
+        </div>
+
+        <button id="btn-notifications" class="icon-btn notification-btn" type="button" aria-label="Notificações">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="notification-badge" class="notification-badge">2</span>
+        </button>
+      </header>
+
+      <!-- HERO GREETING + ROBOT MASCOT -->
+      <section id="greeting-section" class="greeting-section" aria-label="Saudação">
+        <div class="greeting-text-block">
+          <h1 id="greeting-heading" class="greeting-heading">
+            <span id="greeting-prefix">Bem-vindo,</span>
+            <span id="user-display-name" class="user-display-name">Maria</span><span id="greeting-punctuation" class="greeting-punctuation">!</span>
+          </h1>
+          <p id="greeting-subtitle" class="greeting-subtitle">
+            Não te esqueças de tomar os teus medicamentos
+            <span id="greeting-pill-icon" class="inline-pill-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <g transform="rotate(-45 12 12)">
+                  <path d="M4 12a5 5 0 0 1 5-5h3v10H9a5 5 0 0 1-5-5z" fill="#E53935" />
+                  <path d="M12 7h3a5 5 0 0 1 0 10h-3V7z" fill="#FBC02D" />
+                  <rect x="4" y="7" width="16" height="10" rx="5" stroke="#B71C1C" stroke-width="0.6" />
+                </g>
+              </svg>
+            </span>
+          </p>
+        </div>
+
+        <!-- Independent Editable Mascot Illustration -->
+        <div id="mascot-container" class="mascot-container" role="img" aria-label="Assistente VitalHour">
+          <div class="mascot-circle-bg"></div>
+          <svg id="mascot-svg" class="mascot-svg" viewBox="0 0 120 120" fill="none">
+            <defs>
+              <linearGradient id="robotBodyGrad" x1="25" y1="20" x2="95" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#DCE4EC" />
+              </linearGradient>
+              <linearGradient id="visorGrad" x1="34" y1="34" x2="86" y2="66" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E293B" />
+                <stop offset="100%" stop-color="#0F172A" />
+              </linearGradient>
+            </defs>
+            <!-- Ear pieces -->
+            <rect x="22" y="43" width="8" height="16" rx="4" fill="#1E293B" />
+            <rect x="90" y="43" width="8" height="16" rx="4" fill="#1E293B" />
+            <!-- Robot Head -->
+            <rect x="27" y="24" width="66" height="50" rx="25" fill="url(#robotBodyGrad)" stroke="#CBD5E1" stroke-width="1" />
+            <!-- Visor -->
+            <rect x="34" y="32" width="52" height="33" rx="16.5" fill="url(#visorGrad)" />
+            <!-- Happy Eyes -->
+            <path d="M44 50c1.8-3.8 6.2-3.8 8 0" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M68 50c1.8-3.8 6.2-3.8 8 0" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Left & Right Arms -->
+            <path d="M35 84c-8 4-11 13-7 19 3 4 9 3 13-2" fill="url(#robotBodyGrad)" stroke="#CBD5E1" stroke-width="1" />
+            <path d="M85 84c8 4 11 13 7 19-3 4-9 3-13-2" fill="url(#robotBodyGrad)" stroke="#CBD5E1" stroke-width="1" />
+            <!-- Torso -->
+            <path d="M38 77c0-4 4-6 10-6h24c6 0 10 2 10 6l-4 27c-1 5-5 8-10 8H52c-5 0-9-3-10-8l-4-27z" fill="url(#robotBodyGrad)" stroke="#CBD5E1" stroke-width="1" />
+            <!-- Chest Heart Emblem -->
+            <path d="M60 95.5s-6.5-4.1-6.5-8.2c0-2.1 1.6-3.8 3.7-3.8 1.3 0 2.3.7 2.8 1.6.5-.9 1.5-1.6 2.8-1.6 2.1 0 3.7 1.7 3.7 3.8 0 4.1-6.5 8.2-6.5 8.2z" fill="#32A818" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- SUMMARY CARD: Progresso de hoje + Próximo medicamento -->
+      <section id="summary-card" class="summary-card" aria-label="Resumo diário">
+        <!-- Left Half: Today's Progress -->
+        <div id="progress-column" class="summary-col progress-col">
+          <h2 id="progress-title" class="summary-card-title">Progresso de hoje</h2>
+          <div id="progress-percentage" class="progress-percentage">75%</div>
+          <p id="progress-subtext" class="progress-subtext">3 de 4 medicamentos tomados</p>
+          <div id="progress-bar-track" class="progress-bar-track" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 75%;"></div>
+          </div>
+        </div>
+
+        <!-- Vertical Divider -->
+        <div class="summary-divider" aria-hidden="true"></div>
+
+        <!-- Right Half: Next Medication -->
+        <div id="next-med-column" class="summary-col next-med-col">
+          <div class="next-med-details">
+            <h2 id="next-med-title" class="summary-card-title">Próximo medicamento</h2>
+            <div id="next-med-time-pill" class="next-med-time-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+              <span id="next-med-time">14:00</span>
+            </div>
+            <div id="next-med-name" class="next-med-name">Vitamina D</div>
+            <div id="next-med-dosage" class="next-med-meta">1 Comprimido</div>
+            <div id="next-med-note" class="next-med-meta">Após o almoço</div>
+          </div>
+
+          <!-- Independent Capsule Illustration inside circular badge -->
+          <div id="next-med-illustration" class="next-med-illustration" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+              <defs>
+                <linearGradient id="greenCapGrad" x1="10" y1="36" x2="26" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#279612" />
+                  <stop offset="100%" stop-color="#5ED82F" />
+                </linearGradient>
+                <linearGradient id="whiteCapGrad" x1="22" y1="26" x2="38" y2="10" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E2E8F0" />
+                  <stop offset="100%" stop-color="#FFFFFF" />
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-45 24 24)">
+                <path d="M8 24a8 8 0 0 1 8-8h8v16h-8a8 8 0 0 1-8-8z" fill="url(#greenCapGrad)" />
+                <path d="M24 16h8a8 8 0 0 1 0 16h-8V16z" fill="url(#whiteCapGrad)" />
+                <rect x="8" y="16" width="32" height="16" rx="8" stroke="#94A3B8" stroke-width="1" />
+                <path d="M13 20h18" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCHEDULE HEADER + DATE SELECTOR -->
+      <section id="schedule-section" class="schedule-section" aria-label="Horário de hoje">
+        <div class="schedule-header-row">
+          <div class="schedule-title-group">
+            <span class="schedule-title-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <circle cx="8" cy="14" r="1" fill="currentColor"></circle>
+                <circle cx="12" cy="14" r="1" fill="currentColor"></circle>
+                <circle cx="16" cy="14" r="1" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <h2 id="schedule-heading" class="schedule-heading">Horário de hoje</h2>
+          </div>
+
+          <button id="btn-date-selector" class="date-selector-btn" type="button" aria-label="Seleção de data">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span id="selected-date-text">28 de Maio de 2024</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- MEDICATION SCHEDULE CARD (Timeline + Dynamic Rows) -->
+        <div id="schedule-list-card" class="schedule-list-card">
+          <!-- Vertical timeline connector line -->
+          <div class="timeline-vertical-line" aria-hidden="true"></div>
+          <!-- Medication rows are rendered dynamically from script.js (and fallback markup exists for immediate preview) -->
+          <div id="medication-schedule-list" class="medication-schedule-list"></div>
+        </div>
+      </section>
+
+      <!-- QUICK ACTION CARDS GRID (3 columns) -->
+      <section id="quick-actions-section" class="quick-actions-section" aria-label="Ações rápidas">
+        <button id="btn-quick-add-med" class="quick-action-card" type="button">
+          <span class="quick-action-icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </span>
+          <span class="quick-action-text">
+            <strong class="quick-action-title">Adicionar Medicamento</strong>
+            <span class="quick-action-desc">Inclui um novo medicamento no teu horário</span>
+          </span>
+        </button>
+
+        <button id="btn-quick-ai-assistant" class="quick-action-card" type="button">
+          <span class="quick-action-icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="7" width="16" height="12" rx="5"></rect>
+              <line x1="12" y1="3" x2="12" y2="7"></line>
+              <circle cx="12" cy="2.5" r="1" fill="#FFFFFF"></circle>
+              <circle cx="9" cy="12" r="1.2" fill="#FFFFFF"></circle>
+              <circle cx="15" cy="12" r="1.2" fill="#FFFFFF"></circle>
+              <path d="M9.5 15.5c1.5 1 3.5 1 5 0"></path>
+            </svg>
+          </span>
+          <span class="quick-action-text">
+            <strong class="quick-action-title">Assistente de IA</strong>
+            <span class="quick-action-desc">Coloca questões sobre os teus medicamentos</span>
+          </span>
+        </button>
+
+        <button id="btn-quick-caregiver" class="quick-action-card" type="button">
+          <span class="quick-action-icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="8" r="3.2" fill="#FFFFFF"></circle>
+              <path d="M3.5 18.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5" fill="#FFFFFF"></path>
+              <circle cx="16.5" cy="9" r="2.3" fill="#FFFFFF"></circle>
+              <path d="M15.5 18.5c.3-2.2 2-3.8 4.2-3.8 1 0 1.8.3 2.3.8" stroke="#FFFFFF" stroke-width="2"></path>
+            </svg>
+          </span>
+          <span class="quick-action-text">
+            <strong class="quick-action-title">Cuidador</strong>
+            <span class="quick-action-desc">Consulta relatórios e gere alertas</span>
+          </span>
+        </button>
+      </section>
+
+      <!-- REMINDER / DISCLAIMER BANNER -->
+      <section id="reminder-banner" class="reminder-banner" aria-label="Aviso médico">
+        <div id="reminder-shield-icon" class="reminder-shield-icon" aria-hidden="true">
+          <svg width="46" height="52" viewBox="0 0 48 54" fill="none">
+            <path d="M24 3L6 10.5V25.5C6 37.8 13.7 48.9 24 52C34.3 48.9 42 37.8 42 25.5V10.5L24 3Z" fill="#32A818" />
+            <path d="M24 3V52C34.3 48.9 42 37.8 42 25.5V10.5L24 3Z" fill="#2A9113" />
+            <path d="M24 31.5s-6.5-4.1-6.5-8.2c0-2.1 1.6-3.8 3.7-3.8 1.3 0 2.3.7 2.8 1.6.5-.9 1.5-1.6 2.8-1.6 2.1 0 3.7 1.7 3.7 3.8 0 4.1-6.5 8.2-6.5 8.2z" fill="#FFFFFF" />
+          </svg>
+        </div>
+
+        <div class="reminder-content">
+          <h3 id="reminder-title" class="reminder-title">Lembra-te</h3>
+          <p id="reminder-text" class="reminder-text">
+            Segue sempre as instruções do teu médico.<br />
+            Esta aplicação é apenas um apoio, não substitui o aconselhamento profissional.
+          </p>
+        </div>
+
+        <div id="reminder-heart-illustration" class="reminder-heart-illustration" aria-hidden="true">
+          <svg width="78" height="68" viewBox="0 0 84 74" fill="none">
+            <!-- Soft hands cradling heart -->
+            <path d="M12 44c-2 8 2 18 11 23l13 5v-7l-10-5c-5-3-7-9-6-15l-8-1z" fill="#F6D5B8" />
+            <path d="M72 44c2 8-2 18-11 23l-13 5v-7l10-5c5-3 7-9 6-15l8-1z" fill="#F6D5B8" />
+            <!-- Heart -->
+            <path d="M42 52S22 39.2 22 26.2C22 19.6 27.1 14.5 33.5 14.5c3.9 0 7.1 2 8.5 4.8 1.4-2.8 4.6-4.8 8.5-4.8 6.4 0 11.5 5.1 11.5 11.7C62 39.2 42 52 42 52z" fill="#46B828" />
+            <!-- Pulse line -->
+            <path d="M27 32h7l3-6 4 12 4-9 3 3h9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navegação principal">
+      <button id="nav-btn-home" class="nav-item active" type="button" data-nav="inicio">
+        <span class="nav-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L3 10.2V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.8L12 3z" />
+          </svg>
+        </span>
+        <span class="nav-label">Início</span>
+        <span class="nav-active-bar" aria-hidden="true"></span>
+      </button>
+
+      <button id="nav-btn-medications" class="nav-item" type="button" data-nav="medicamentos">
+        <span class="nav-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="rotate(-45 12 12)">
+              <rect x="4" y="8" width="16" height="8" rx="4"></rect>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+            </g>
+            <circle cx="16.5" cy="16.5" r="2.5" fill="var(--color-surface)"></circle>
+          </svg>
+        </span>
+        <span class="nav-label">Medicamentos</span>
+        <span class="nav-active-bar" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-center-slot">
+        <button id="nav-btn-add" class="nav-fab-btn" type="button" aria-label="Adicionar">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <span class="nav-label nav-fab-label">Adicionar</span>
+      </div>
+
+      <button id="nav-btn-history" class="nav-item" type="button" data-nav="historico">
+        <span class="nav-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </span>
+        <span class="nav-label">Histórico</span>
+        <span class="nav-active-bar" aria-hidden="true"></span>
+      </button>
+
+      <button id="nav-btn-profile" class="nav-item" type="button" data-nav="perfil">
+        <span class="nav-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5"></path>
+          </svg>
+        </span>
+        <span class="nav-label">Perfil</span>
+        <span class="nav-active-bar" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Lightweight placeholder feedback toast (for button clicks until pages are wired up) -->
+  <div id="action-toast" class="action-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
