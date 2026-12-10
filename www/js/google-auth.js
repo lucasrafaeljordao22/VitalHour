@@ -12,6 +12,8 @@ if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
 
+firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
 const auth = firebase.auth();
 
 function obterMetodoGoogleNativo() {
@@ -52,34 +54,42 @@ function iniciarAutenticacao() {
         });
     }
 
-    // 2. LOGIN NATIVO COM GOOGLE
+    // 2. LOGIN COM GOOGLE PARA CORDOVA / ANDROID (nativo quando disponível)
+
     const btnGoogle = document.getElementById("btn-google-login");
     if (btnGoogle) {
         btnGoogle.addEventListener("click", (e) => {
             e.preventDefault();
 
             const loginGoogleFn = obterMetodoGoogleNativo();
-            if (loginGoogleFn) {
-                loginGoogleFn()
+            const loginGooglePromise = loginGoogleFn
+                ? loginGoogleFn()
+                : window.cordova
+                    ? auth.signInWithRedirect(googleProvider)
+                    : auth.signInWithPopup(googleProvider);
+
                     .then(() => {
                         window.location.href = "home.html";
                     })
                     .catch((error) => {
-                        alert("Erro no Google Nativo: " + JSON.stringify(error));
+                    .catch((error) => {
+                        alert("Erro ao entrar com Google: " + error.message);
                     });
-            } else {
-                const pluginsDisponiveis = (window.cordova && window.cordova.plugins)
-                    ? Object.keys(window.cordova.plugins).join(", ")
-                    : "nenhum (window.cordova indefinido)";
-                alert(
-                    "Plugin nativo não detetado neste caminho.\n" +
-                    "cordova.js carregado: " + (!!window.cordova) + "\n" +
-                    "Plugins: " + pluginsDisponiveis
-                );
+
             }
         });
     }
 }
+
+auth.getRedirectResult()
+    .then((result) => {
+        if (result.user) {
+            window.location.href = "home.html";
+        }
+    })
+    .catch((error) => {
+        console.error("Erro no getRedirectResult:", error);
+    });
 
 if (window.cordova) {
     document.addEventListener("deviceready", iniciarAutenticacao, false);
