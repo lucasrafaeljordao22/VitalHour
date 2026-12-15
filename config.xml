@@ -24,10 +24,10 @@
         <preference name="AndroidWindowSplashScreenIconBackgroundColor" value="#050505" />
         <preference name="Scheme" value="http" />
         <preference name="Hostname" value="localhost" />
-        <content src="home.html" />
+        <content src="login.html" />
     </platform>
 
-    <content src="home.html" />
+    <content src="login.html" />
     <!-- <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" /> -->
 </widget>

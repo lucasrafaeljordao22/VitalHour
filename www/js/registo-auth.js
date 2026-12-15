@@ -16,8 +16,7 @@
     const auth = firebase.auth();
 
     function irParaHome() {
-        const destinoLocal = new URL("home.html", window.location.href).href;
-        window.location.replace(destinoLocal);
+        window.location.href = 'home.html';
     }
 
     function inicializarRegisto() {

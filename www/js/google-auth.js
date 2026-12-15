@@ -25,8 +25,7 @@
     googleProvider.addScope("email");
 
     function irParaHome() {
-        const destinoLocal = new URL("home.html", window.location.href).href;
-        window.location.replace(destinoLocal);
+        window.location.href = 'home.html';
     }
 
     window.vitalHourGoogleLogin = function () {
