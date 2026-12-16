@@ -10,65 +10,15 @@
  * Change DEFAULT_USER_NAME here anytime to update the greeting fallback.
  */
 const APP_CONFIG = {
-  DEFAULT_USER_NAME: "Maria",
+  DEFAULT_USER_NAME: "",
   GREETING_PREFIX: "Bem-vindo,",
   SELECTED_DATE: "28 de Maio de 2024",
   NOTIFICATION_COUNT: 2
 };
 
-/**
- * 2. MEDICATION SCHEDULE DATA (Editable / Ready to load from Firebase later)
- * pillColor options: "blue", "yellow", "pink"
- * status options: "taken", "soon", "upcoming"
- */
-const TODAY_MEDICATIONS = [
-  {
-    id: "med-1",
-    time: "08:00",
-    name: "Aspirina",
-    dosage: "1 Comprimido",
-    note: "Após o pequeno-almoço",
-    pillColor: "blue",
-    status: "taken",
-    statusLabel: "Tomado"
-  },
-  {
-    id: "med-2",
-    time: "12:00",
-    name: "Ómega 3",
-    dosage: "1 Cápsula",
-    note: "Após o almoço",
-    pillColor: "yellow",
-    status: "taken",
-    statusLabel: "Tomado"
-  },
-  {
-    id: "med-3",
-    time: "14:00",
-    name: "Vitamina D",
-    dosage: "1 Comprimido",
-    note: "Após o almoço",
-    pillColor: "blue",
-    status: "soon",
-    statusLabel: "Em 1h 30m"
-  },
-  {
-    id: "med-4",
-    time: "20:00",
-    name: "Atorvastatina",
-    dosage: "1 Comprimido",
-    note: "Após o jantar",
-    pillColor: "pink",
-    status: "upcoming",
-    statusLabel: "Em breve"
-  }
-];
+// Starts empty so the user adds their own medications and schedules
+const TODAY_MEDICATIONS = [];
 
-/**
- * 3. AUTOMATIC USER NAME DETECTION (Works with Firebase Auth + LocalStorage + Fallback)
- * Once Lucas's auth is merged, this automatically detects the logged-in user's name
- * without needing changes to home.html.
- */
 function setDisplayedUserName(rawName) {
   const nameEl = document.getElementById("user-display-name");
   const prefixEl = document.getElementById("greeting-prefix");
@@ -91,7 +41,6 @@ function extractFirstName(userObj) {
     return String(val).trim().split(" ")[0];
   }
   if (userObj.email) {
-    // Fallback to the part before '@' if no displayName was set in Firebase Auth
     const handle = userObj.email.split("@")[0];
     return handle.charAt(0).toUpperCase() + handle.slice(1);
   }
@@ -99,14 +48,13 @@ function extractFirstName(userObj) {
 }
 
 function initUserNameDetection() {
-  // Step A: Immediately render stored user name (if saved during login) or default fallback
   const savedName =
     localStorage.getItem("vitalhour_username") ||
+    localStorage.getItem("vitalhour_user_name") ||
     localStorage.getItem("userName") ||
     APP_CONFIG.DEFAULT_USER_NAME;
   setDisplayedUserName(savedName);
 
-  // Step B: Automatically hook into Firebase Auth (Compat SDK) when Lucas's auth is loaded
   if (window.firebase && typeof window.firebase.auth === "function") {
     try {
       window.firebase.auth().onAuthStateChanged((user) => {
@@ -123,7 +71,6 @@ function initUserNameDetection() {
     }
   }
 
-  // Step C: Also allow Lucas's auth script to dispatch a custom event or call window.setVitalHourUser
   window.setVitalHourUser = function (userOrName) {
     const detected =
       typeof userOrName === "string" ? userOrName : extractFirstName(userOrName);
@@ -167,6 +114,12 @@ function createPillSvg(colorVariant) {
 function renderMedicationSchedule() {
   const listContainer = document.getElementById("medication-schedule-list");
   if (!listContainer) return;
+
+  if (!TODAY_MEDICATIONS.length) {
+    listContainer.innerHTML = `<p class="empty-schedule-msg">Sem medicamentos agendados. Usa "Adicionar" para incluir.</p>`;
+    updateDailyProgressSummary();
+    return;
+  }
 
   listContainer.innerHTML = TODAY_MEDICATIONS.map((med) => {
     const isTaken = med.status === "taken";
@@ -255,21 +208,31 @@ function updateDailyProgressSummary() {
   if (fillEl) fillEl.style.width = `${percentage}%`;
   if (trackEl) trackEl.setAttribute("aria-valuenow", String(percentage));
 
-  // Update "Próximo medicamento" card with the first non-taken medication
-  const nextMed = TODAY_MEDICATIONS.find((m) => m.status !== "taken") || TODAY_MEDICATIONS[0];
-  if (nextMed) {
-    const timeEl = document.getElementById("next-med-time");
-    const nameEl = document.getElementById("next-med-name");
-    const dosageEl = document.getElementById("next-med-dosage");
-    const noteEl = document.getElementById("next-med-note");
+  const timeEl = document.getElementById("next-med-time");
+  const nameEl = document.getElementById("next-med-name");
+  const dosageEl = document.getElementById("next-med-dosage");
+  const noteEl = document.getElementById("next-med-note");
+  const illusEl = document.getElementById("next-med-illustration");
 
-    if (timeEl) timeEl.textContent = nextMed.time;
-    if (nameEl) nameEl.textContent = nextMed.name;
-    if (dosageEl) dosageEl.textContent = nextMed.dosage;
-    if (noteEl) noteEl.textContent = nextMed.note;
+  const nextMed = TODAY_MEDICATIONS.find((m) => m.status !== "taken") || null;
+
+  if (!nextMed) {
+    if (timeEl) timeEl.textContent = "--:--";
+    if (nameEl) nameEl.textContent = "Sem medicamentos";
+    if (dosageEl) dosageEl.textContent = "";
+    if (noteEl) noteEl.textContent = "";
+    if (illusEl) illusEl.innerHTML = "";
+    return;
+  }
+
+  if (timeEl) timeEl.textContent = nextMed.time;
+  if (nameEl) nameEl.textContent = nextMed.name;
+  if (dosageEl) dosageEl.textContent = nextMed.dosage;
+  if (noteEl) noteEl.textContent = nextMed.note;
+  if (illusEl) {
+    illusEl.innerHTML = createPillSvg(nextMed.pillColor);
   }
 }
-
 /**
  * 6. PLACEHOLDER FEEDBACK HELPER & ISOLATED BUTTON HANDLERS
  */

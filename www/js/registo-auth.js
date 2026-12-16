@@ -29,6 +29,11 @@
                 const email = document.getElementById("reg-email").value.trim();
                 const password = document.getElementById("reg-password").value;
 
+                if (nome) {
+                localStorage.setItem("vitalhour_username", nome.split(" ")[0]);
+                localStorage.setItem("vitalhour_user_name", nome);
+                }
+
                 if (password.length < 6) {
                     alert("A palavra-passe deve ter pelo menos 6 caracteres.");
                     return;
