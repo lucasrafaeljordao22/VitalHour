@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -15,22 +15,14 @@
     <div class="container">
         <header class="logo-header">
             <div class="logo-wrapper">
-                <svg class="ecg-line" viewBox="0 0 80 40" fill="none">
-                    <path d="M0 25 H22 L28 10 L35 35 L42 20 L48 25 H80" stroke="#76c043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <h1 class="brand-name">
-                    <span class="vital">Vit<span class="a-heart">a<svg class="mini-ecg" viewBox="0 0 24 14"><path d="M1 7 H6 L9 2 L12 12 L15 5 L18 7 H23" stroke="#ffffff" stroke-width="1.8" fill="none"/></svg></span>l</span><span class="hour">H<span class="o-clock">o<i class="fa-solid fa-chevron-right clock-hand"></i></span>ur</span>
-                </h1>
-                <svg class="ecg-line" viewBox="0 0 80 40" fill="none">
-                    <path d="M0 25 H22 L28 10 L35 35 L42 20 L48 25 H80" stroke="#76c043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <img src="img/vitalhour_logo.png" alt="VitalHour" class="brand-logo-img">
             </div>
-            <p class="slogan">Cuide de você. <span>Sempre.</span></p>
+            <p class="slogan">Cuide de si. <span>Sempre.</span></p>
         </header>
 
         <!-- Seletor em Pílula (Abas) -->
         <div class="tab-switcher">
-            <a href="login.html" class="tab-btn" style="text-decoration: none;">
+            <a href="login.html?entrar=1" class="tab-btn" style="text-decoration: none;">
                 <i class="fa-solid fa-user"></i> Entrar
             </a>
             <button type="button" class="tab-btn active">
@@ -41,18 +33,18 @@
         <form id="form-register" class="auth-form active">
             <div class="input-group">
                 <i class="fa-regular fa-user input-icon"></i>
-                <input type="text" id="reg-name" placeholder="Seu nome completo" required>
+                <input type="text" id="reg-name" placeholder="O seu nome completo" required>
             </div>
 
             <div class="input-group">
                 <i class="fa-regular fa-envelope input-icon"></i>
-                <input type="email" id="reg-email" placeholder="Seu e-mail" required>
+                <input type="email" id="reg-email" placeholder="O seu e-mail" required>
             </div>
 
             <div class="input-group">
                 <i class="fa-solid fa-lock input-icon"></i>
-                <input type="password" id="reg-password" placeholder="Crie uma senha" required>
-                <button type="button" class="toggle-password" onclick="togglePassword('reg-password', this)">
+                <input type="password" id="reg-password" placeholder="Crie uma palavra-passe" required>
+                <button type="button" class="toggle-password" onclick="togglePassword('reg-password', this)" aria-label="Mostrar ou ocultar palavra-passe">
                     <i class="fa-regular fa-eye-slash"></i>
                 </button>
             </div>
@@ -68,11 +60,11 @@
 
             <button type="button" class="btn-google" id="btn-google-reg">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
-                <span>Registar com Google</span>
+                <span>Registar com o Google</span>
             </button>
 
             <p class="switch-text">
-                Já tem uma conta? <a href="login.html">Entrar</a>
+                Já tem conta? <a href="login.html?entrar=1">Entrar</a>
             </p>
         </form>
     </div>
@@ -85,6 +77,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 
     <!-- Scripts da aplicação -->
+    <script src="js/firebase.js"></script>
     <script src="js/auth-ui.js"></script>
     <script src="js/google-auth.js"></script>
     <script src="js/registo-auth.js"></script>

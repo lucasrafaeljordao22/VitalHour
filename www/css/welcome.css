@@ -1,0 +1,315 @@
+/* =========================================================
+   ECRÃ DE BOAS-VINDAS FLUIDO - VITALHOUR
+   ========================================================= */
+.vh-welcome-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(160deg, #ebf9e8 0%, #f5fef3 55%, #e3f7df 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 100000;
+    overflow: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.vh-welcome-overlay.hide {
+    display: none !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.vh-welcome-blob {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.vh-welcome-blob.top-left {
+    width: 280px;
+    height: 280px;
+    top: -85px;
+    left: -85px;
+    background: radial-gradient(circle, rgba(74, 222, 0, 0.24), rgba(134, 239, 31, 0.06));
+    animation: vhBlobMoveA 6s ease-in-out infinite;
+}
+
+.vh-welcome-blob.bottom-right {
+    width: 300px;
+    height: 300px;
+    bottom: -100px;
+    right: -90px;
+    background: radial-gradient(circle, rgba(34, 197, 0, 0.22), rgba(74, 222, 0, 0.06));
+    animation: vhBlobMoveB 7s ease-in-out infinite;
+}
+
+/* Fase 1: Abertura inicial */
+.vh-intro-stage {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: vhIntroAppear 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vh-intro-stage.exit {
+    animation: vhIntroExit 0.36s ease forwards;
+}
+
+.vh-intro-logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vh-intro-logo {
+    max-width: 255px;
+    width: auto;
+    height: auto;
+    max-height: 118px;
+    object-fit: contain;
+    background: transparent;
+    mix-blend-mode: multiply;
+    filter: contrast(1.06);
+    display: block;
+}
+
+.vh-intro-greeting {
+    margin-top: 14px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #158000;
+    letter-spacing: -0.4px;
+}
+
+/* Relógio com linha de carregamento a percorrer o círculo */
+.vh-clock-wrap {
+    width: 56px;
+    height: 56px;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vh-clock-svg {
+    width: 56px;
+    height: 56px;
+    overflow: visible;
+}
+
+.vh-clock-progress {
+    stroke-dasharray: 151;
+    stroke-dashoffset: 105;
+    transform: rotate(-90deg);
+    transform-origin: 32px 32px;
+    animation: vhClockRingSweep 1.5s linear infinite;
+}
+
+.vh-clock-hand {
+    transform-origin: 32px 32px;
+    animation: vhClockHandSpin 1.5s linear infinite;
+}
+
+/* Fase 2: Boas-vindas com Login e Criar Conta */
+.vh-welcome-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 390px;
+    display: none;
+}
+
+.vh-welcome-stage.active {
+    display: block;
+    animation: vhStageReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vh-welcome-panel {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 12px 6px;
+    text-align: center;
+}
+
+.vh-welcome-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.vh-welcome-brand-img {
+    max-width: 250px;
+    width: auto;
+    height: auto;
+    max-height: 115px;
+    object-fit: contain;
+    background: transparent;
+    mix-blend-mode: multiply;
+    filter: contrast(1.06);
+    position: relative;
+    z-index: 2;
+}
+
+.vh-welcome-heading {
+    font-size: 28px;
+    font-weight: 800;
+    color: #158000;
+    margin-top: 6px;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+}
+
+.vh-welcome-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #2c5530;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.vh-welcome-text span {
+    color: #158000;
+    font-weight: 800;
+}
+
+.vh-welcome-divider {
+    width: 120px;
+    height: 2px;
+    margin: 0 auto 22px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(34, 197, 0, 0.45), transparent);
+}
+
+.vh-welcome-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.vh-btn-login {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 15px 22px;
+    background: linear-gradient(135deg, #22c500 0%, #189e00 55%, #158000 100%);
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(21, 128, 0, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vh-btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(21, 128, 0, 0.3);
+}
+
+.vh-btn-register {
+    width: 100%;
+    border-radius: 999px;
+    padding: 14px 22px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid #65d630;
+    color: #158000;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(34, 197, 0, 0.1);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.vh-btn-register:hover {
+    background: #ffffff;
+    border-color: #158000;
+    transform: translateY(-2px);
+}
+
+@keyframes vhBlobMoveA {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(16px, 14px) scale(1.06);
+    }
+}
+
+@keyframes vhBlobMoveB {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(-16px, -14px) scale(1.06);
+    }
+}
+
+@keyframes vhIntroAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes vhIntroExit {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(1.03);
+    }
+}
+
+@keyframes vhClockRingSweep {
+    0% {
+        transform: rotate(-90deg);
+    }
+    100% {
+        transform: rotate(270deg);
+    }
+}
+
+@keyframes vhClockHandSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes vhStageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

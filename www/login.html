@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -7,33 +7,73 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/welcome.css">
 </head>
 <body>
+    <!-- ECRÃ DE BOAS-VINDAS FLUIDO -->
+    <div id="vh-welcome-screen" class="vh-welcome-overlay" aria-hidden="false">
+        <div class="vh-welcome-blob top-left"></div>
+        <div class="vh-welcome-blob bottom-right"></div>
+
+        <!-- Fase 1: Logo + boas-vindas inicial + relógio com linha de carregamento -->
+        <div id="vh-intro-stage" class="vh-intro-stage">
+            <div class="vh-intro-logo-box">
+                <img src="img/vitalhour_logo.png" alt="VitalHour" class="vh-intro-logo">
+            </div>
+            <p class="vh-intro-greeting">Bem-vindo</p>
+
+            <div class="vh-clock-wrap" aria-label="A carregar">
+                <svg class="vh-clock-svg" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="24" stroke="rgba(21, 128, 0, 0.18)" stroke-width="2.8"/>
+                    <circle class="vh-clock-progress" cx="32" cy="32" r="24" stroke="#22a800" stroke-width="2.8" stroke-linecap="round"/>
+                    <line class="vh-clock-hand" x1="32" y1="32" x2="32" y2="19" stroke="#158000" stroke-width="2.8" stroke-linecap="round"/>
+                    <circle cx="32" cy="32" r="2.2" fill="#158000"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Fase 2: Página de boas-vindas aberta com Login e Criar Conta -->
+        <div id="vh-welcome-stage" class="vh-welcome-stage">
+            <div class="vh-welcome-panel">
+                <div class="vh-welcome-header-row">
+                    <img src="img/vitalhour_logo.png" alt="VitalHour" class="vh-welcome-brand-img">
+                </div>
+
+                <h2 class="vh-welcome-heading">Bem-vindo</h2>
+                <p class="vh-welcome-text">Cuide de si. <span>Sempre.</span></p>
+                <div class="vh-welcome-divider"></div>
+
+                <div class="vh-welcome-buttons">
+                    <button type="button" id="btn-welcome-login" class="vh-btn-login" onclick="fecharBoasVindas()">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Login</span>
+                    </button>
+                    <a href="registo.html" id="btn-welcome-register" class="vh-btn-register">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Criar Conta</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="bg-shape top-left"></div>
     <div class="bg-shape bottom-right"></div>
 
     <div class="container">
         <header class="logo-header">
             <div class="logo-wrapper">
-                <svg class="ecg-line" viewBox="0 0 80 40" fill="none">
-                    <path d="M0 25 H22 L28 10 L35 35 L42 20 L48 25 H80" stroke="#76c043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <h1 class="brand-name">
-                    <span class="vital">Vit<span class="a-heart">a<svg class="mini-ecg" viewBox="0 0 24 14"><path d="M1 7 H6 L9 2 L12 12 L15 5 L18 7 H23" stroke="#ffffff" stroke-width="1.8" fill="none"/></svg></span>l</span><span class="hour">H<span class="o-clock">o<i class="fa-solid fa-chevron-right clock-hand"></i></span>ur</span>
-                </h1>
-                <svg class="ecg-line" viewBox="0 0 80 40" fill="none">
-                    <path d="M0 25 H22 L28 10 L35 35 L42 20 L48 25 H80" stroke="#76c043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <img src="img/vitalhour_logo.png" alt="VitalHour" class="brand-logo-img">
             </div>
-            <p class="slogan">Cuide de você. <span>Sempre.</span></p>
+            <p class="slogan">Cuide de si. <span>Sempre.</span></p>
         </header>
 
         <!-- Seletor em Pílula (Abas) -->
         <div class="tab-switcher">
-            <button type="button" class="tab-btn active">
+            <button type="button" id="tab-login" class="tab-btn active" onclick="switchTab('login')">
                 <i class="fa-solid fa-user"></i> Entrar
             </button>
-            <a href="registo.html" class="tab-btn" style="text-decoration: none;">
+            <a href="registo.html" id="tab-register" class="tab-btn" style="text-decoration: none;">
                 <i class="fa-solid fa-user-plus"></i> Criar Conta
             </a>
         </div>
@@ -41,13 +81,13 @@
         <form id="form-login" class="auth-form active">
             <div class="input-group">
                 <i class="fa-regular fa-envelope input-icon"></i>
-                <input type="email" id="login-email" placeholder="Seu e-mail" required>
+                <input type="email" id="login-email" placeholder="O seu e-mail" autocomplete="email" required>
             </div>
 
             <div class="input-group">
                 <i class="fa-solid fa-lock input-icon"></i>
-                <input type="password" id="login-password" placeholder="Sua senha" required>
-                <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">
+                <input type="password" id="login-password" placeholder="A sua palavra-passe" autocomplete="current-password" required>
+                <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)" aria-label="Mostrar ou ocultar palavra-passe">
                     <i class="fa-regular fa-eye-slash"></i>
                 </button>
             </div>
@@ -58,7 +98,7 @@
                     <span class="checkmark"></span>
                     Lembrar de mim
                 </label>
-                <a href="#" class="forgot-link">Esqueceu sua senha?</a>
+                <a href="#" class="forgot-link" id="btn-open-forgot">Esqueceu a palavra-passe?</a>
             </div>
 
             <button type="submit" class="btn-primary">
@@ -72,13 +112,60 @@
 
             <button type="button" class="btn-google" id="btn-google-login">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
-                <span>Continuar com Google</span>
+                <span>Continuar com o Google</span>
             </button>
 
             <p class="switch-text">
-                Ainda não tem uma conta? <a href="registo.html">Criar conta</a>
+                Ainda não tem conta? <a href="registo.html">Criar conta</a>
             </p>
         </form>
+    </div>
+
+    <!-- SEPARADOR / MODAL DE RECUPERAÇÃO DE PALAVRA-PASSE -->
+    <div id="forgot-modal" class="vh-modal-overlay" aria-hidden="true">
+        <div class="vh-modal-card">
+            <button type="button" class="vh-modal-close" id="btn-close-forgot" aria-label="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="vh-modal-icon">
+                <i class="fa-solid fa-key"></i>
+            </div>
+
+            <h2 class="vh-modal-title">Recuperar Palavra-passe</h2>
+            <p class="vh-modal-subtitle">
+                Introduza o e-mail da sua conta VitalHour e enviaremos uma ligação para criar uma nova palavra-passe.
+            </p>
+
+            <form id="form-forgot" class="vh-modal-form">
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope input-icon"></i>
+                    <input type="email" id="forgot-email" placeholder="O seu e-mail" required>
+                </div>
+
+                <p id="forgot-feedback" class="vh-feedback"></p>
+
+                <button type="submit" class="btn-primary" id="btn-send-reset">
+                    <span>Enviar ligação de recuperação</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+
+            <div id="forgot-success-box" class="vh-success-box" style="display: none;">
+                <div class="vh-success-check">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3>E-mail enviado!</h3>
+                <p>
+                    Enviámos uma ligação de recuperação para <strong id="sent-email-text"></strong>.
+                    Verifique a caixa de entrada (e o spam) para redefinir a sua palavra-passe.
+                </p>
+                <button type="button" class="btn-primary" id="btn-back-login">
+                    <span>Voltar ao Início de Sessão</span>
+                    <i class="fa-solid fa-check"></i>
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- Script do Cordova -->
@@ -88,8 +175,11 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 
-    <!-- Os vossos scripts -->
+    <!-- Scripts da aplicação -->
+    <script src="js/firebase.js"></script>
     <script src="js/auth-ui.js"></script>
+    <script src="js/welcome.js"></script>
     <script src="js/google-auth.js"></script>
+    <script src="js/forgot-password.js"></script>
 </body>
 </html>
