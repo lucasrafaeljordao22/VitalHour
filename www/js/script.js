@@ -317,21 +317,24 @@ function setupButtonHandlers() {
     showPlaceholderFeedback("Abrir área do Cuidador");
   });
 
-  // Bottom navigation buttons
-  const navButtons = document.querySelectorAll(".bottom-nav .nav-item");
-  navButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      navButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const label = btn.querySelector(".nav-label")?.textContent || "Secção";
-      showPlaceholderFeedback(`Navegação: ${label}`);
-    });
+  // Bottom HUD navigation
+  document.getElementById("nav-btn-home")?.addEventListener("click", () => {
+    window.location.href = "home.html";
   });
 
-  document.getElementById("nav-btn-add")?.addEventListener("click", () => {
-    showPlaceholderFeedback("Adicionar novo medicamento");
+  document.getElementById("nav-btn-medications")?.addEventListener("click", () => {
+    window.location.href = "medicamentos.html";
   });
 
+  document.getElementById("nav-btn-add")?.addEventListener("click", () => {});
+
+  document.getElementById("nav-btn-history")?.addEventListener("click", () => {
+    window.location.href = "histórico.html";
+  });
+
+  document.getElementById("nav-btn-profile")?.addEventListener("click", () => {
+    window.location.href = "perfil.html";
+  });
   // Delegated interactions for medication schedule rows (toggle taken or open details)
   document.getElementById("medication-schedule-list")?.addEventListener("click", (event) => {
     const actionBtn = event.target.closest("[data-action]");

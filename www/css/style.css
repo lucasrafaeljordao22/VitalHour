@@ -71,36 +71,67 @@
 
 html,
 body {
-  min-height: 100%;
+  height: 100%;
   font-family: var(--font-family-base);
   background-color: var(--color-bg-outer);
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
-button {
+button,
+.nav-item,
+.med-status-btn,
+.med-chevron-btn,
+.icon-btn {
   font-family: inherit;
   border: none;
-  background: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
   cursor: pointer;
   color: inherit;
 }
 
-button:active {
-  transform: scale(0.98);
-}
-
-/* Mobile-first App Frame (centers cleanly on desktop browsers) */
 .app-shell {
   position: relative;
   width: 100%;
   max-width: var(--app-max-width);
-  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
-  background: linear-gradient(180deg, #ffffff 0%, #f5f8f6 38%, #f3f6f4 100%);
-  overflow-x: hidden;
-  padding-bottom: calc(var(--bottom-nav-height) + 22px);
-  box-shadow: 0 0 35px rgba(0, 0, 0, 0.07);
+  background-color: var(--color-bg-page);
+  overflow-x: clip;
+}
+
+.home-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+  position: relative;
+  z-index: 1;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  background-color: var(--color-surface);
+  border: none;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  box-shadow: var(--shadow-nav);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+  z-index: 20;
 }
 
 /* Top-left decorative green curve matching reference */
@@ -116,14 +147,7 @@ button:active {
   z-index: 0;
 }
 
-.home-main {
-  position: relative;
-  z-index: 1;
-  padding: 16px var(--space-lg) 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+
 
 /* ==========================================================================
    1. Top Header
