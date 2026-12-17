@@ -31,6 +31,30 @@ function setDisplayedUserName(rawName) {
   nameEl.textContent = cleanName;
 }
 
+const MEDS_STORAGE_KEY = "vitalhour_today_medications";
+
+function loadSavedMedications() {
+  try {
+    const raw = localStorage.getItem(MEDS_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      TODAY_MEDICATIONS.length = 0;
+      TODAY_MEDICATIONS.push(...parsed);
+    }
+  } catch (err) {
+    console.warn("Erro ao carregar medicamentos guardados:", err);
+  }
+}
+
+function saveTodayMedications() {
+  try {
+    localStorage.setItem(MEDS_STORAGE_KEY, JSON.stringify(TODAY_MEDICATIONS));
+  } catch (err) {
+    console.warn("Erro ao guardar medicamentos:", err);
+  }
+}
+
 function extractFirstName(userObj) {
   if (!userObj) return null;
   if (userObj.displayName) {
@@ -250,6 +274,7 @@ function showPlaceholderFeedback(message) {
 }
 
 function setupButtonHandlers() {
+  
   // Header buttons
   document.getElementById("btn-menu")?.addEventListener("click", () => {
     showPlaceholderFeedback("Menu lateral (em breve)");
@@ -269,7 +294,7 @@ function setupButtonHandlers() {
 
   // Quick action buttons
   document.getElementById("btn-quick-add-med")?.addEventListener("click", () => {
-    showPlaceholderFeedback("Abrir formulário: Adicionar Medicamento");
+    window.location.href = "adicionar.html";
   });
 
   document.getElementById("btn-quick-ai-assistant")?.addEventListener("click", () => {
@@ -289,7 +314,9 @@ function setupButtonHandlers() {
     window.location.href = "medicamentos.html";
   });
 
-  document.getElementById("nav-btn-add")?.addEventListener("click", () => {});
+  document.getElementById("nav-btn-add")?.addEventListener("click", () => {
+    window.location.href = "adicionar.html";
+  });
 
   document.getElementById("nav-btn-history")?.addEventListener("click", () => {
     window.location.href = "histórico.html";
@@ -316,6 +343,7 @@ function setupButtonHandlers() {
         med.status = "taken";
         med.statusLabel = "Tomado";
       }
+      saveTodayMedications();
       renderMedicationSchedule();
       showPlaceholderFeedback(`${med.name}: ${med.statusLabel}`);
     } else if (action === "open-details") {
